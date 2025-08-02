@@ -1,0 +1,28 @@
+appId: com.yourcompany.pdf-label-printer
+productName: PDF Label Printer
+directories:
+  output: dist-electron
+  buildResources: build
+files:
+  - dist/**/*
+  - electron/**/*
+  - node_modules/**/*
+  - package.json
+extraMetadata:
+  main: electron/main.js
+win:
+  target: 
+    - target: nsis
+      arch: [x64]
+  icon: public/icon.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PDF Label Printer
+linux:
+  target: AppImage
+mac:
+  target: dmg
